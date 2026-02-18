@@ -66,7 +66,7 @@ class TicketViewSet(viewsets.ModelViewSet):
         try:
             print(f"DEBUG: Starting classification for description: {description[:50]}...")
             genai.configure(api_key=api_key)
-            model = genai.GenerativeModel('models/gemini-2.0-flash')
+            model = genai.GenerativeModel('gemini-2.5-flash')
             
             prompt = f"""
             Analyze the following support ticket description and suggest a category and priority.
