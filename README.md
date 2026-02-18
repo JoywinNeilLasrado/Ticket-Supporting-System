@@ -6,7 +6,7 @@ A full-stack support ticket system where users can submit tickets that are autom
 - **Backend**: Django + Django REST Framework
 - **Frontend**: React + TypeScript (Vite)
 - **Database**: PostgreSQL
-- **LLM**: OpenAI (configurable)
+- **LLM**: Google Gemini (gemini-1.5-flash) (configurable)
 - **Infrastructure**: Docker + Docker Compose
 
 ## Setup Instructions
