@@ -81,16 +81,17 @@ class TicketViewSet(viewsets.ModelViewSet):
             
             response = model.generate_content(prompt)
             content = response.text.strip()
+            print(f"DEBUG: Gemini Raw Content: {content}")
             
-            # Simple cleaning if markdown is included
-            if content.startswith("```json"):
-                content = content[7:]
-            if "```" in content:
-                content = content.split("```")[0]
-            content = content.strip()
-                
+            # More robust JSON cleaning
+            if "{" in content and "}" in content:
+                content = content[content.find("{"):content.rfind("}")+1]
+            
+            print(f"DEBUG: Cleaned Content: {content}")
             result = json.loads(content)
             return Response(result)
         except Exception as e:
-            print(f"Gemini Error: {e}")
+            import traceback
+            traceback.print_exc()
+            print(f"Gemini Error Details: {e}")
             return Response({"suggested_category": "general", "suggested_priority": "medium", "error": str(e)}, status=200)
