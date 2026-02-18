@@ -11,8 +11,9 @@ const api = axios.create({
 });
 
 export const getTickets = async (params?: any) => {
-    const response = await api.get<Ticket[]>('/tickets/', { params });
-    return response.data;
+    const response = await api.get<any>('/tickets/', { params });
+    // DRF pagination returns { results: [] }, handle both cases
+    return Array.isArray(response.data) ? response.data : (response.data.results || []);
 };
 
 export const createTicket = async (data: CreateTicketData) => {
