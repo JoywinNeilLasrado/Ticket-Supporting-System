@@ -34,10 +34,10 @@ const StatsDashboard: React.FC<{ refreshTrigger: number }> = ({ refreshTrigger }
                     <div className="col-md-6">
                         <h6>By Priority</h6>
                         <ul className="list-group list-group-flush">
-                            {Object.entries(stats.priority_breakdown).map(([key, val]) => (
+                            {Object.entries(stats.priority_breakdown || {}).map(([key, val]) => (
                                 <li key={key} className="list-group-item d-flex justify-content-between align-items-center">
                                     {key}
-                                    <span className="badge bg-primary rounded-pill">{val}</span>
+                                    <span className="badge bg-primary rounded-pill">{val as number}</span>
                                 </li>
                             ))}
                         </ul>
@@ -45,10 +45,10 @@ const StatsDashboard: React.FC<{ refreshTrigger: number }> = ({ refreshTrigger }
                     <div className="col-md-6">
                         <h6>By Category</h6>
                         <ul className="list-group list-group-flush">
-                            {Object.entries(stats.category_breakdown).map(([key, val]) => (
+                            {Object.entries(stats.category_breakdown || {}).map(([key, val]) => (
                                 <li key={key} className="list-group-item d-flex justify-content-between align-items-center">
                                     {key}
-                                    <span className="badge bg-secondary rounded-pill">{val}</span>
+                                    <span className="badge bg-secondary rounded-pill">{val as number}</span>
                                 </li>
                             ))}
                         </ul>

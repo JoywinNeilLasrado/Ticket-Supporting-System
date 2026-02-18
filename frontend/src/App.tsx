@@ -5,13 +5,18 @@ import StatsDashboard from './components/StatsDashboard';
 
 const App: React.FC = () => {
   const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [error, setError] = useState<string | null>(null);
 
   const handleTicketCreated = () => {
     setRefreshTrigger(prev => prev + 1);
   };
 
+  if (error) {
+    return <div className="container py-4"><div className="alert alert-danger">Critical Error: {error}</div></div>;
+  }
+
   return (
-    <div className="container py-4">
+    <div className="container py-4" onError={(e) => setError(e.toString())}>
       <header className="mb-4 border-bottom pb-2">
         <h1 className="h3 text-primary">Support Ticket System</h1>
       </header>

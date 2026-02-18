@@ -91,13 +91,13 @@ const TicketList: React.FC<{ refreshTrigger: number }> = ({ refreshTrigger }) =>
                             <div key={ticket.id} className="list-group-item list-group-item-action">
                                 <div className="d-flex w-100 justify-content-between">
                                     <h5 className="mb-1">{ticket.title}</h5>
-                                    <small>{new Date(ticket.created_at).toLocaleString()}</small>
+                                    <small>{ticket.created_at ? new Date(ticket.created_at).toLocaleString() : 'N/A'}</small>
                                 </div>
                                 <p className="mb-1 text-truncate" style={{ maxWidth: '80%' }}>{ticket.description}</p>
                                 <div className="d-flex justify-content-between align-items-center mt-2">
                                     <div>
                                         <span className={`badge bg-${ticket.priority === 'critical' ? 'danger' : ticket.priority === 'high' ? 'warning' : 'info'} me-2`}>
-                                            {ticket.priority.toUpperCase()}
+                                            {(ticket.priority || 'MEDIUM').toUpperCase()}
                                         </span>
                                         <span className="badge bg-secondary">{ticket.category}</span>
                                     </div>
