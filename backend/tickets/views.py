@@ -64,7 +64,6 @@ class TicketViewSet(viewsets.ModelViewSet):
              return Response({"suggested_category": "general", "suggested_priority": "medium", "warning": "LLM_API_KEY not set"}, status=200)
 
         try:
-            print(f"DEBUG: Starting classification for description: {description[:50]}...")
             genai.configure(api_key=api_key)
             model = genai.GenerativeModel('gemini-2.5-flash')
             
@@ -86,23 +85,17 @@ class TicketViewSet(viewsets.ModelViewSet):
             try:
                 content = response.text.strip()
             except Exception as safety_err:
-                print(f"DEBUG: Gemini response.text failed (possibly blocked or model error): {safety_err}")
                 return Response({
                     "suggested_category": "general", 
                     "suggested_priority": "medium", 
                     "error": f"Model error or safety block: {str(safety_err)}"
                 }, status=200)
 
-            print(f"DEBUG: Gemini Raw Content: {content}")
-            
-            # Extract JSON
+            # Extract JSON from response
             if "{" in content and "}" in content:
                 content = content[content.find("{"):content.rfind("}")+1]
             
             result = json.loads(content)
             return Response(result)
         except Exception as e:
-            import traceback
-            traceback.print_exc()
-            print(f"Gemini API Error: {e}")
             return Response({"suggested_category": "general", "suggested_priority": "medium", "error": str(e)}, status=200)
