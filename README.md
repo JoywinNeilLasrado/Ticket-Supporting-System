@@ -6,7 +6,7 @@ A full-stack support ticket system where users can submit tickets that are autom
 - **Backend**: Django + Django REST Framework
 - **Frontend**: React + TypeScript (Vite)
 - **Database**: PostgreSQL
-- **LLM**: Google Gemini (gemini-1.5-flash) (configurable)
+- **LLM**: Google Gemini (gemini-2.5-flash) (configurable)
 - **Infrastructure**: Docker + Docker Compose
 
 ## Setup Instructions
@@ -20,7 +20,7 @@ A full-stack support ticket system where users can submit tickets that are autom
 
    Example:
    ```bash
-   export LLM_API_KEY="sk-..."
+   export LLM_API_KEY="AIza..."
    docker-compose up --build
    ```
 
@@ -37,7 +37,7 @@ A full-stack support ticket system where users can submit tickets that are autom
 ## Design Decisions
 
 ### LLM Integration
-I chose **Google Gemini (gemini-2.0-flash)** because of its strong performance, generous free-tier rate limits, and fast response times — making it ideal for real-time ticket classification as the user types.
+I chose **Google Gemini (gemini-2.5-flash)** because of its strong performance, generous free-tier rate limits, and fast response times — making it ideal for real-time ticket classification as the user types.
 
 ### Database Constraints
 All critical constraints (choices for category, priority, status) are enforced at the database level using Django's choices and CharField constraints. This ensures data integrity regardless of the input source.
