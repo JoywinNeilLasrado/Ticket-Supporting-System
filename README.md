@@ -37,10 +37,10 @@ A full-stack support ticket system where users can submit tickets that are autom
 ## Design Decisions
 
 ### LLM Integration
-I chose **OpenAI** (specifically `gpt-3.5-turbo` or `gpt-4o`) because of its reliability, speed, and ease of integration via the official Python SDK. The prompt is designed to be robust against varying input lengths and styles, asking for a structured JSON response to ensure type safety in the backend.
+I chose **Google Gemini (gemini-1.5-flash)** because of its industry-leading performance, high rate limits for free tier developers, and its ability to handle structured JSON output very effectively. The "1.5-flash" model was specifically selected for its low latency, ensuring that the user gets auto-suggestions instantly as they finish typing their description.
 
 ### Database Constraints
-All critical constraints (choices for category, priority, status) are enforced at the database level using Django's `TextChoices` and `CharField` constraints. This ensures data integrity regardless of the input source.
+All critical constraints (choices for category, priority, status) are enforced at the database level using Django's choices and CharField constraints. This ensures data integrity regardless of the input source.
 
 ### Project Structure
 - `backend`: Contains the Django project (`config`) and the `tickets` app.

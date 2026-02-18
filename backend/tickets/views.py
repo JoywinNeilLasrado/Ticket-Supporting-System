@@ -6,7 +6,7 @@ from django.db.models.functions import TruncDate
 from django.conf import settings
 from .models import Ticket
 from .serializers import TicketSerializer
-import openai
+import google.generativeai as genai
 import json
 import os
 
@@ -61,12 +61,12 @@ class TicketViewSet(viewsets.ModelViewSet):
         
         api_key = settings.LLM_API_KEY
         if not api_key:
-             # Graceful handling if no key, just return nothing or generic
              return Response({"suggested_category": "general", "suggested_priority": "medium", "warning": "LLM_API_KEY not set"}, status=200)
 
-        client = openai.OpenAI(api_key=api_key)
-        
         try:
+            genai.configure(api_key=api_key)
+            model = genai.GenerativeModel('gemini-1.5-flash')
+            
             prompt = f"""
             Analyze the following support ticket description and suggest a category and priority.
             
@@ -75,27 +75,22 @@ class TicketViewSet(viewsets.ModelViewSet):
             
             Description: "{description}"
             
-            Return ONLY a valid JSON object with keys "suggested_category" and "suggested_priority". Do not include markdown formatting.
+            Return ONLY a valid JSON object with keys "suggested_category" and "suggested_priority". 
+            Example response: {{"suggested_category": "technical", "suggested_priority": "high"}}
             """
             
-            completion = client.chat.completions.create(
-                model="gpt-3.5-turbo",
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.3,
-            )
-            
-            content = completion.choices[0].message.content.strip()
+            response = model.generate_content(prompt)
+            content = response.text.strip()
             
             # Simple cleaning if markdown is included
             if content.startswith("```json"):
                 content = content[7:]
-            if content.endswith("```"):
-                content = content[:-3]
+            if "```" in content:
+                content = content.split("```")[0]
             content = content.strip()
                 
             result = json.loads(content)
             return Response(result)
         except Exception as e:
-            # Graceful failure
-            print(f"LLM Error: {e}")
+            print(f"Gemini Error: {e}")
             return Response({"suggested_category": "general", "suggested_priority": "medium", "error": str(e)}, status=200)
