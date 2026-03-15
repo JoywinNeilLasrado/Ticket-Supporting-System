@@ -4,12 +4,21 @@ __pycache__/
 *$py.class
 venv/
 .env
+.env.*
+!.env.example
 
-# Node
+# Database
+*.sqlite3
+db.sqlite3
+*.db
+
+# Node / Build
 node_modules/
 dist/
-.DS_Store
+build/
+coverage/
 
-# Editor
+# OS / Editor
+.DS_Store
 .vscode/
 .idea/
